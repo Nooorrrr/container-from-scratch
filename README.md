@@ -6,8 +6,8 @@ sudo go run main.go run <cmd> <params>
 ```
     
 
-here are some notes i took :    
-**namespaces: **we basically limit what the process can see (with syscalls), which is one of the particular things of containers   
+this container has a :    
+**namespace: **we basically limit what the process can see (with syscalls), which is one of the particular things of containers   
 
-**CGroups: ** we limit resources of containers in our case the number oof processes
+**CGroups: ** we limit resources of containers in our case the number oof processes (20)
 

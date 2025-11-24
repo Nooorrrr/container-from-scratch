@@ -5,6 +5,9 @@ import (
 	"os"
 	"os/exec"
 	"syscall"
+	"path/filepath"
+	"io/ioutil"
+	"strconv"
 )
 
 func main(){
@@ -38,6 +41,7 @@ func run(){
 func child(){
 	fmt.Printf("Running %v as %d\n", os.Args[2:],os.Getpid())
 
+	cg()
 	cmd := exec.Command(os.Args[2],os.Args[3:]...)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
@@ -62,6 +66,17 @@ func child(){
 	syscall.Unmount("/proc",0)
 	
 }
+
+func cg() {
+    cgroups := "/sys/fs/cgroup/"
+    containerCgroup := filepath.Join(cgroups, "camatchoo")
+    must(os.MkdirAll(containerCgroup, 0755))
+    // we limit processes to 20
+    must(ioutil.WriteFile(filepath.Join(containerCgroup, "pids.max"), []byte("20"), 0644))
+    must(ioutil.WriteFile(filepath.Join(containerCgroup, "cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0644))
+}
+
+
 
 func must(err error){
 	if err != nil{
