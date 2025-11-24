@@ -1,5 +1,5 @@
 # container-from-scratch
-docker from scratch with go (i followd liz rice conference)     
+container from scratch with go (i followd liz rice conference)     
 the goal of this to build a simple container from scratch (with the use of an ubuntufs) that can be used like this           
 ```
 sudo go run main.go run <cmd> <params>
